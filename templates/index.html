@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Inicio | AutoData DDBS
+{% endblock %}
+
+{% block contenido %}
+<section class="encabezado-pagina">
+    <div>
+        <span class="etiqueta">Panel principal</span>
+        <h1>Sistema de auditoría de autos</h1>
+
+        <p>
+            Consulta información distribuida de vehículos, rentas y clientes
+            desde una interfaz centralizada.
+        </p>
+    </div>
+
+    {% if backend_conectado %}
+    <div class="conexion conexion-activa">
+        <span class="punto-estado"></span>
+        Backend conectado
+    </div>
+    {% else %}
+    <div class="conexion conexion-inactiva">
+        <span class="punto-estado"></span>
+        Backend no disponible
+    </div>
+    {% endif %}
+</section>
+
+{% if request.args.get('cliente_guardado') == '1' %}
+<div class="alerta-exito">
+    Cliente registrado correctamente.
+</div>
+{% endif %}
+
+<section class="resumen">
+    <article class="tarjeta-resumen">
+        <span class="tarjeta-titulo">Vehículos consultados</span>
+        <strong>{{ resumen.total }}</strong>
+        <small>Registros del endpoint principal</small>
+    </article>
+
+    <article class="tarjeta-resumen disponible">
+        <span class="tarjeta-titulo">Disponibles</span>
+        <strong>{{ resumen.disponibles }}</strong>
+        <small>Listos para una operación</small>
+    </article>
+
+    <article class="tarjeta-resumen rentado">
+        <span class="tarjeta-titulo">Rentados</span>
+        <strong>{{ resumen.rentados }}</strong>
+        <small>Actualmente asignados</small>
+    </article>
+
+    <article class="tarjeta-resumen mantenimiento">
+        <span class="tarjeta-titulo">Mantenimiento</span>
+        <strong>{{ resumen.mantenimiento }}</strong>
+        <small>Fuera de disponibilidad</small>
+    </article>
+</section>
+
+<section class="seccion">
+    <div class="seccion-titulo">
+        <div>
+            <span class="etiqueta">Operaciones</span>
+            <h2>Módulos del sistema</h2>
+        </div>
+    </div>
+
+    <div class="modulos">
+        <a href="{{ url_for('vehiculos') }}" class="modulo">
+            <span class="modulo-numero">01</span>
+            <h3>Consulta de vehículos</h3>
+            <p>
+                Consulta los fragmentos de vehículos disponibles, rentados
+                y en mantenimiento.
+            </p>
+            <span class="modulo-enlace">Abrir módulo →</span>
+        </a>
+
+        <a href="{{ url_for('rentas') }}" class="modulo">
+            <span class="modulo-numero">02</span>
+            <h3>Consulta de rentas</h3>
+            <p>
+                Visualiza los fragmentos de rentas normales y premium.
+            </p>
+            <span class="modulo-enlace">Abrir módulo →</span>
+        </a>
+
+        <a href="{{ url_for('nuevo_cliente') }}" class="modulo">
+            <span class="modulo-numero">03</span>
+            <h3>Registro de clientes</h3>
+            <p>
+                Registra clientes y genera automáticamente su evento de
+                auditoría.
+            </p>
+            <span class="modulo-enlace">Abrir módulo →</span>
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="modulo">
+            <span class="modulo-numero">04</span>
+            <h3>Dashboard de auditoría</h3>
+            <p>
+                Visualización de métricas y eventos registrados en MongoDB.
+            </p>
+            <span class="modulo-enlace">
+    Ver dashboard →
+</span>
+        </a>
+    </div>
+</section>
+{% endblock %}

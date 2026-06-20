@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}AutoData DDBS{% endblock %}</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/estilos.css') }}"
+    >
+</head>
+
+<body>
+    <header class="barra-superior">
+        <div class="barra-contenido">
+            <a href="{{ url_for('inicio') }}" class="marca">
+                <span class="marca-icono">AA</span>
+
+                <div>
+                    <strong>Auditoría de autos</strong>
+                    <small>Sistema distribuido de consultas</small>
+                </div>
+            </a>
+
+            <nav class="navegacion">
+                <a href="{{ url_for('inicio') }}">Inicio</a>
+                <a href="{{ url_for('vehiculos') }}">Vehículos</a>
+                <a href="{{ url_for('rentas') }}">Rentas</a>
+                <a href="{{ url_for('nuevo_cliente') }}">Clientes</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pagina">
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer class="pie-pagina">
+        <span>Proyecto de Bases de Datos Distribuidas</span>
+        <span>Flask · MySQL · MongoDB · ZeroTier</span>
+    </footer>
+</body>
+</html>
+

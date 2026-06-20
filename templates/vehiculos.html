@@ -1,0 +1,155 @@
+```html
+{% extends "base.html" %}
+
+{% block titulo %}
+Vehículos | Auditoría de autos
+{% endblock %}
+
+{% block contenido %}
+
+<div class="acciones-superiores">
+    <a href="{{ url_for('inicio') }}" class="boton-regresar">
+        <span aria-hidden="true">←</span>
+        Regresar al inicio
+    </a>
+</div>
+
+<section class="encabezado-pagina">
+    <div>
+        <span class="etiqueta">Fragmentación horizontal</span>
+
+        <h1>Vehículos registrados</h1>
+
+        <p>
+            Consulta los vehículos almacenados en el sistema y accede
+            directamente a los fragmentos de vehículos disponibles,
+            rentados o en mantenimiento.
+        </p>
+    </div>
+</section>
+
+<section class="panel-consulta">
+
+    <form
+        method="GET"
+        action="{{ url_for('vehiculos') }}"
+        class="formulario-filtro"
+    >
+        <label for="estado">Fragmento por estado:</label>
+
+        <select name="estado" id="estado">
+            <option value="">
+                Todos los vehículos
+            </option>
+
+            <option
+                value="disponible"
+                {% if estado_seleccionado == "disponible" %}
+                selected
+                {% endif %}
+            >
+                Disponibles
+            </option>
+
+            <option
+                value="rentado"
+                {% if estado_seleccionado == "rentado" %}
+                selected
+                {% endif %}
+            >
+                Rentados
+            </option>
+
+            <option
+                value="mantenimiento"
+                {% if estado_seleccionado == "mantenimiento" %}
+                selected
+                {% endif %}
+            >
+                En mantenimiento
+            </option>
+        </select>
+
+        <button type="submit">
+            Consultar fragmento
+        </button>
+
+        <a
+            href="{{ url_for('vehiculos') }}"
+            class="boton-secundario"
+        >
+            Limpiar filtro
+        </a>
+    </form>
+
+    {% if error %}
+    <p class="mensaje-error">
+        {{ error }}
+    </p>
+    {% endif %}
+
+    <div class="resultado-meta">
+        <span>
+            Registros mostrados:
+            <strong>{{ vehiculos|length }}</strong>
+        </span>
+
+        {% if estado_seleccionado %}
+        <span class="fragmento-activo">
+            Fragmento activo:
+            <strong>{{ estado_seleccionado|capitalize }}</strong>
+        </span>
+        {% else %}
+        <span class="fragmento-activo">
+            Consulta general
+        </span>
+        {% endif %}
+    </div>
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Año</th>
+                    <th>Estado</th>
+                    <th>Categoría</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for vehiculo in vehiculos %}
+                <tr>
+                    <td>{{ vehiculo.id_vehiculo }}</td>
+                    <td>{{ vehiculo.marca }}</td>
+                    <td>{{ vehiculo.modelo }}</td>
+                    <td>{{ vehiculo.anio }}</td>
+
+                    <td>
+                        <span
+                            class="estado-badge estado-{{ vehiculo.estado }}"
+                        >
+                            {{ vehiculo.estado|capitalize }}
+                        </span>
+                    </td>
+
+                    <td>{{ vehiculo.id_categoria }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="sin-registros">
+                        No se encontraron vehículos para esta consulta.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
+```

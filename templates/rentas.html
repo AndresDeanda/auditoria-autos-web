@@ -1,0 +1,129 @@
+```html
+{% extends "base.html" %}
+
+{% block titulo %}
+Rentas | Auditoría de autos
+{% endblock %}
+
+{% block contenido %}
+
+<div class="acciones-superiores">
+    <a href="{{ url_for('inicio') }}" class="boton-regresar">
+        <span aria-hidden="true">←</span>
+        Regresar al inicio
+    </a>
+</div>
+
+<section class="encabezado-pagina">
+    <div>
+        <span class="etiqueta">Fragmentación horizontal</span>
+
+        <h1>Rentas registradas</h1>
+
+        <p>
+            Consulta los registros de renta almacenados en el sistema
+            y accede a los fragmentos de rentas normales o premium.
+        </p>
+    </div>
+</section>
+
+<section class="panel-consulta">
+
+    <form
+        method="GET"
+        action="{{ url_for('rentas') }}"
+        class="formulario-filtro"
+    >
+        <label for="tipo">Fragmento de renta:</label>
+
+        <select name="tipo" id="tipo">
+            <option
+                value="normal"
+                {% if tipo_seleccionado == "normal" %}
+                selected
+                {% endif %}
+            >
+                Rentas normales
+            </option>
+
+            <option
+                value="premium"
+                {% if tipo_seleccionado == "premium" %}
+                selected
+                {% endif %}
+            >
+                Rentas premium
+            </option>
+        </select>
+
+        <button type="submit">
+            Consultar fragmento
+        </button>
+    </form>
+
+    {% if error %}
+    <p class="mensaje-error">
+        {{ error }}
+    </p>
+    {% endif %}
+
+    <div class="resultado-meta">
+        <span>
+            Registros mostrados:
+            <strong>{{ rentas|length }}</strong>
+        </span>
+
+        <span class="fragmento-activo">
+            Fragmento activo:
+            <strong>{{ tipo_seleccionado|capitalize }}</strong>
+        </span>
+    </div>
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID renta</th>
+                    <th>ID cliente</th>
+                    <th>ID vehículo</th>
+                    <th>Fecha de inicio</th>
+                    <th>Días</th>
+                    <th>Costo base</th>
+                    <th>Seguro</th>
+                    <th>Impuestos</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for renta in rentas %}
+                <tr>
+                    <td>{{ renta.id_renta }}</td>
+                    <td>{{ renta.id_cliente }}</td>
+                    <td>{{ renta.id_vehiculo }}</td>
+                    <td>{{ renta.fecha_inicio }}</td>
+                    <td>{{ renta.dias_renta }}</td>
+                    <td>${{ renta.costo_base }}</td>
+                    <td>${{ renta.costo_seguro }}</td>
+                    <td>${{ renta.impuestos }}</td>
+
+                    <td class="monto-total">
+                        ${{ renta.monto_total }}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="9" class="sin-registros">
+                        No se encontraron rentas para este fragmento.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
+```

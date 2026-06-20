@@ -1,0 +1,152 @@
+```html
+{% extends "base.html" %}
+
+{% block titulo %}
+Registrar cliente | Auditoría de autos
+{% endblock %}
+
+{% block contenido %}
+
+<div class="acciones-superiores">
+    <a href="{{ url_for('inicio') }}" class="boton-regresar">
+        <span aria-hidden="true">←</span>
+        Regresar al inicio
+    </a>
+</div>
+
+<section class="encabezado-pagina">
+    <div>
+        <span class="etiqueta">Registro de información</span>
+
+        <h1>Registrar cliente</h1>
+
+        <p>
+            Captura los datos del nuevo cliente. Al guardar el registro,
+            la operación será enviada al servidor principal y quedará
+            registrada en el sistema de auditoría.
+        </p>
+    </div>
+</section>
+
+<section class="panel-formulario">
+
+    {% if request.args.get("cliente_guardado") == "1" %}
+    <div class="mensaje-exito">
+        Cliente registrado correctamente.
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="mensaje-error">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form
+        action="/clientes/guardar"
+        method="POST"
+        class="formulario-cliente"
+    >
+        <div class="formulario-grid">
+
+            <div class="campo-formulario">
+                <label for="nombre">Nombre</label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    value="{{ request.form.get('nombre', '') }}"
+                    autocomplete="given-name"
+                    required
+                >
+            </div>
+
+            <div class="campo-formulario">
+                <label for="apellido">Apellido</label>
+
+                <input
+                    type="text"
+                    id="apellido"
+                    name="apellido"
+                    value="{{ request.form.get('apellido', '') }}"
+                    autocomplete="family-name"
+                    required
+                >
+            </div>
+
+            <div class="campo-formulario">
+                <label for="telefono">Teléfono</label>
+
+                <input
+                    type="text"
+                    id="telefono"
+                    name="telefono"
+                    value="{{ request.form.get('telefono', '') }}"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+
+            <div class="campo-formulario">
+                <label for="correo">Correo electrónico</label>
+
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    value="{{ request.form.get('correo', '') }}"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="campo-formulario campo-completo">
+                <label for="tipo_cliente">Tipo de cliente</label>
+
+                <select
+                    id="tipo_cliente"
+                    name="tipo_cliente"
+                    required
+                >
+                    <option
+                        value="Normal"
+                        {% if request.form.get('tipo_cliente') == 'Normal' %}
+                        selected
+                        {% endif %}
+                    >
+                        Normal
+                    </option>
+
+                    <option
+                        value="Frecuente"
+                        {% if request.form.get('tipo_cliente') == 'Frecuente' %}
+                        selected
+                        {% endif %}
+                    >
+                        Frecuente
+                    </option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="acciones-formulario">
+            <button type="submit">
+                Guardar cliente
+            </button>
+
+            <a
+                href="{{ url_for('inicio') }}"
+                class="boton-secundario"
+            >
+                Cancelar
+            </a>
+        </div>
+    </form>
+
+</section>
+
+{% endblock %}
+```
